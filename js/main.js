@@ -294,11 +294,14 @@ jQuery(document).ready(function($) {
       e.preventDefault();
 
       var hash = this.hash;
+      // small screens have less section padding, so leave room for the sticky header
+      var headerSpace = $(window).width() < 768 ? 60 : 0;
+      $('body').removeClass('offcanvas-menu');
 
       $('html, body').animate({
-        'scrollTop': $(hash).offset().top
+        'scrollTop': $(hash).offset().top - headerSpace
       }, 600, 'easeInOutExpo', function(){
-        window.location.hash = hash;
+        history.pushState(null, '', hash);
       });
 
     });
